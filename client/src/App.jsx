@@ -8,22 +8,14 @@ import BookDetail from './pages/BookDetail';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import SpaceBookingPage from './pages/SpaceBookingPage';
+import AdminDashboard from './pages/AdminDashboard';
 
-/**
- * App
- *
- * Provider order matters:
- * - AuthProvider first (ReadingListContext depends on it for merge-on-login).
- * - ReadingListProvider second (Navbar and pages depend on it).
- * - Navbar sits outside <Routes> so it's visible on every page.
- */
 export default function App() {
   return (
     <AuthProvider>
       <ReadingListProvider>
         <div className="app">
           <Navbar />
-
           <main className="app-main">
             <div className="container">
               <Routes>
@@ -39,10 +31,17 @@ export default function App() {
                     </ProtectedRoute>
                   }
                 />
+                <Route
+                  path="/admin"
+                  element={
+                    <ProtectedRoute>
+                      <AdminDashboard />
+                    </ProtectedRoute>
+                  }
+                />
               </Routes>
             </div>
           </main>
-
           <footer className="app-footer">
             <div className="container">
               <p>© {new Date().getFullYear()} Library Management System</p>
