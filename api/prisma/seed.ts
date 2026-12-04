@@ -6,6 +6,21 @@ const prisma = new PrismaClient();
 // Seed data
 // -----------------------------------------------------------------------------
 
+const spaces = [
+  { name: 'Study Room A',    capacity: 2,  description: 'Quiet two-person study room.' },
+  { name: 'Study Room B',    capacity: 4,  description: 'Four-person collaborative space.' },
+  { name: 'Conference Room', capacity: 10, description: 'Large room with projector.' },
+  { name: 'Quiet Nook',      capacity: 1,  description: 'Solo reading alcove.' },
+];
+
+for (const s of spaces) {
+  await prisma.space.upsert({
+    where: { name: s.name },
+    update: s,
+    create: s,
+  });
+}
+
 const genres = [
   { name: 'Science Fiction', description: 'Speculative futures, space, and technology.' },
   { name: 'Mystery', description: 'Whodunits, thrillers, and detective fiction.' },
