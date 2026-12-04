@@ -1,14 +1,24 @@
 import { Link } from 'react-router-dom';
+import { useReadingList } from '../context/ReadingListContext';
 
 /**
  * BookCard
- * Renders a single book as a clickable tile linking to its detail page.
  *
- * The parent (BookGrid) must pass `key={book.id}` when mapping — React uses it
- * to efficiently reconcile the list when filters change.
+ * Now includes an "add to reading list" button that toggles based on
+ * whether the book is already in the list. Clicking the button does NOT
+ * navigate — only the card's main body does.
  */
 export default function BookCard({ book }) {
-  const { id, title, author, isbn, publishedYear, pageCount, genre, totalCopies } = book;
+  const { id, title, author, publishedYear, genre, totalCopies } = book;
+  const { addBook, removeBook, hasBook } = useReadingList();
+  const inList = hasBook(id);
+
+  const handleToggle = (e) => {
+    e.preventDefault(); // prevent navigation from the wrapping <Link>
+    e.stopPropagation();
+    if (inList) removeBook(id);
+    else addBook(book);
+  };
 
   return (
     <Link to={`/books/${id}`} className="book-card" aria-label={`View details for ${title}`}>
@@ -25,8 +35,15 @@ export default function BookCard({ book }) {
           {publishedYear && <span className="book-year">{publishedYear}</span>}
         </div>
         <div className="book-footer">
-          {pageCount && <span>{pageCount} pages</span>}
           <span className="book-copies">{totalCopies} {totalCopies === 1 ? 'copy' : 'copies'}</span>
+          <button
+            type="button"
+            className={`book-card-action ${inList ? 'active' : ''}`}
+            onClick={handleToggle}
+            aria-label={inList ? `Remove ${title} from reading list` : `Add ${title} to reading list`}
+          >
+            {inList ? '✓ In list' : '+ Add'}
+          </button>
         </div>
       </div>
     </Link>
