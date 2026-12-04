@@ -17,3 +17,10 @@ import { UsersModule } from './users/users.module';
   ],
 })
 export class AppModule {}
+
+// api/src/app.module.ts
+imports: [
+  // ...existing
+  BookingsModule,
+  ReadingListModule,
+],
