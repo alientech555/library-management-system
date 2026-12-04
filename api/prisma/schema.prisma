@@ -100,3 +100,41 @@ model Review {
   @@index([bookId])
   @@index([userId])
 }
+
+// api/prisma/schema.prisma  (additions only — merge into existing file)
+
+model User {
+  id        Int    @id @default(autoincrement())
+  email     String @unique
+  name      String
+  password  String              // ← NEW: bcrypt hash
+  role      Role   @default(PATRON)
+  isActive  Boolean @default(true)
+
+  reviews Review[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Book {
+  id            Int     @id @default(autoincrement())
+  title         String
+  author        String
+  isbn          String  @unique
+  publishedYear Int?
+  pageCount     Int?
+  summary       String?
+  totalCopies   Int     @default(1)   // ← NEW: inventory count
+
+  genreId Int
+  genre   Genre @relation(fields: [genreId], references: [id], onDelete: Restrict)
+
+  reviews Review[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([genreId])
+  @@index([author])
+}
