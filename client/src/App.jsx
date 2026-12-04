@@ -1,41 +1,55 @@
 import { Routes, Route, Link } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import { ReadingListProvider } from './context/ReadingListContext';
+import Navbar from './components/Navbar';
+import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import BookDetail from './pages/BookDetail';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import SpaceBookingPage from './pages/SpaceBookingPage';
 
 /**
  * App
- * Root component defining the two primary routes:
- *   - /           → HomePage (catalog grid with filters)
- *   - /books/:id  → BookDetail (single book view)
+ *
+ * Provider order matters:
+ * - AuthProvider first (ReadingListContext depends on it for merge-on-login).
+ * - ReadingListProvider second (Navbar and pages depend on it).
+ * - Navbar sits outside <Routes> so it's visible on every page.
  */
 export default function App() {
   return (
-    <div className="app">
-      <header className="app-header">
-        <div className="container">
-          <Link to="/" className="logo">
-            📚 Library Catalog
-          </Link>
-          <nav>
-            <Link to="/" className="nav-link">Browse</Link>
-          </nav>
-        </div>
-      </header>
+    <AuthProvider>
+      <ReadingListProvider>
+        <div className="app">
+          <Navbar />
 
-      <main className="app-main">
-        <div className="container">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/books/:id" element={<BookDetail />} />
-          </Routes>
-        </div>
-      </main>
+          <main className="app-main">
+            <div className="container">
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/books/:id" element={<BookDetail />} />
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/register" element={<RegisterPage />} />
+                <Route
+                  path="/book-space"
+                  element={
+                    <ProtectedRoute>
+                      <SpaceBookingPage />
+                    </ProtectedRoute>
+                  }
+                />
+              </Routes>
+            </div>
+          </main>
 
-      <footer className="app-footer">
-        <div className="container">
-          <p>© {new Date().getFullYear()} Library Management System</p>
+          <footer className="app-footer">
+            <div className="container">
+              <p>© {new Date().getFullYear()} Library Management System</p>
+            </div>
+          </footer>
         </div>
-      </footer>
-    </div>
+      </ReadingListProvider>
+    </AuthProvider>
   );
 }
