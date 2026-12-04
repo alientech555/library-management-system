@@ -16,6 +16,95 @@ datasource db {
 // ENUMS
 // -----------------------------------------------------------------------------
 
+enum BorrowStatus {
+  PENDING     // Patron requested; awaiting librarian approval
+  APPROVED    // Librarian approved; patron may pick up
+  BORROWED    // Patron has the book; due date is active
+  RETURNED    // Book returned (fine may have been calculated)
+  REJECTED    // Librarian denied the request
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+// -----------------------------------------------------------------------------
+// MODELS
+// -----------------------------------------------------------------------------
+
+/// A physical library space (study room, conference room, etc.)
+model Space {
+  id          Int    @id @default(autoincrement())
+  name        String @unique
+  capacity    Int    @default(4)
+  description String?
+
+  bookings Booking[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// A patron's request to borrow a book. Lifecycle:
+/// PENDING → APPROVED → BORROWED → RETURNED
+///              ↘ REJECTED
+model BorrowRequest {
+  id          Int          @id @default(autoincrement())
+  status      BorrowStatus @default(PENDING)
+  dueDate     DateTime     @db.Date
+  returnDate  DateTime?    @db.Date   // populated when status = RETURNED
+  fineAmount  Float        @default(0)
+  notes       String?
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  bookId Int
+  book   Book @relation(fields: [bookId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([bookId])
+  @@index([status])
+}
+
+/// Refactor the previous Booking model to reference Space via FK.
+model Booking {
+  id        Int           @id @default(autoincrement())
+  date      DateTime      @db.Date
+  startTime String        // "HH:mm" 24h
+  endTime   String        // "HH:mm" 24h
+  status    BookingStatus @default(PENDING)
+  notes     String?
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  spaceId Int
+  space   Space @relation(fields: [spaceId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([spaceId])
+  @@index([date])
+}
+
+// -----------------------------------------------------------------------------
+// EXTENSIONS TO EXISTING MODELS
+// -----------------------------------------------------------------------------
+
+// Add to existing User model:
+//   borrowRequests BorrowRequest[]
+//   bookings       Booking[]
+
+// Add to existing Book model:
+//   borrowRequests BorrowRequest[]
 /// Roles determine what a user is allowed to do in the system.
 /// Kept as an enum so the database enforces the allowed values at the row level.
 enum Role {
