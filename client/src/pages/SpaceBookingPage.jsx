@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { createBooking } from '../api/bookings';
+import { useEffect, useState } from 'react';
+import { fetchSpaces } from '../api/spaces'; // new client
 
 /**
  * Available library spaces.
@@ -13,6 +15,11 @@ const SPACES = [
   { id: 'conference', name: 'Conference Room (10 people)' },
   { id: 'quiet',      name: 'Quiet Reading Nook' },
 ];
+
+const [spaces, setSpaces] = useState([]);
+useEffect(() => {
+  fetchSpaces().then(setSpaces).catch(console.error);
+}, []);
 
 /**
  * SpaceBookingPage
@@ -79,6 +86,14 @@ export default function SpaceBookingPage() {
           {error && <div className="auth-error">{error}</div>}
           {success && <div className="auth-success">{success}</div>}
 
+            <select value={space} onChange={(e) => setSpace(Number(e.target.value))} required>
+            {spaces.map((s) => (
+                <option key={s.id} value={s.id}>
+                {s.name} (capacity {s.capacity})
+                </option>
+            ))}
+            </select>
+            
           <label className="field">
             <span>Space</span>
             <select value={space} onChange={(e) => setSpace(e.target.value)} required>
