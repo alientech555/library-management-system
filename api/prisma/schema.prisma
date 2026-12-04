@@ -138,3 +138,60 @@ model Book {
   @@index([genreId])
   @@index([author])
 }
+
+// Add to existing schema.prisma
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+/// A booking for a library study/meeting space.
+model Booking {
+  id        Int           @id @default(autoincrement())
+  space     String
+  date      DateTime      @db.Date
+  startTime String        // "HH:mm" 24h format
+  endTime   String        // "HH:mm" 24h format
+  status    BookingStatus @default(PENDING)
+  notes     String?
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([date])
+}
+
+/// A user's saved reading list — server-side mirror of the client localStorage list.
+model ReadingList {
+  id Int @id @default(autoincrement())
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  bookId Int
+  book   Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  addedAt DateTime @default(now())
+
+  @@unique([userId, bookId])
+  @@index([userId])
+}
+
+// Extend existing User model:
+// model User {
+//   ...
+//   bookings    Booking[]
+//   readingList ReadingList[]
+// }
+
+// Extend existing Book model:
+// model Book {
+//   ...
+//   readingLists ReadingList[]
+// }
