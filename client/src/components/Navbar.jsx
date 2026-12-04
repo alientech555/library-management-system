@@ -35,7 +35,15 @@ export default function Navbar() {
             <span className="navbar-reading-list-icon">📖</span>
             <span className="navbar-reading-list-count">{count}</span>
           </Link>
+            
+           
+            {isAuthenticated && user?.role === 'LIBRARIAN' && (
+            <Link to="/admin" className="navbar-link navbar-admin-link">
+                ⚙️ Admin
+            </Link>
+            )}
 
+            
           {isAuthenticated ? (
             <>
               <span className="navbar-user">Hi, {user.name.split(' ')[0]}</span>
