@@ -464,3 +464,96 @@ button { font-family: inherit; cursor: pointer; }
 .booking-card h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
 .booking-subtitle { color: var(--color-text-muted); margin-bottom: 1.75rem; }
 .booking-form { display: flex; flex-direction: column; gap: 1.25rem; }
+
+/* ============================================================
+   Admin dashboard
+   ============================================================ */
+.admin-page { padding: 1rem 0 3rem; }
+.admin-header { margin-bottom: 1.5rem; }
+.admin-header h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+
+.admin-tabs {
+  display: flex; gap: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 1.5rem;
+}
+.admin-tab {
+  background: none; border: none;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.9375rem; color: var(--color-text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.15s;
+}
+.admin-tab:hover { color: var(--color-text); }
+.admin-tab.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  font-weight: 500;
+}
+
+.table-wrap { overflow-x: auto; }
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-size: 0.9375rem;
+}
+.admin-table th, .admin-table td {
+  padding: 0.875rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+.admin-table th {
+  background: var(--color-bg);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+}
+.admin-table tbody tr:last-child td { border-bottom: none; }
+.admin-table tbody tr:hover { background: #fafafa; }
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.badge-neutral { background: #f3f4f6; color: #4b5563; }
+.badge-info    { background: #dbeafe; color: #1e40af; }
+.badge-warning { background: #fef3c7; color: #92400e; }
+.badge-success { background: #d1fae5; color: #065f46; }
+.badge-danger  { background: #fee2e2; color: #991b1b; }
+
+.action-row { display: flex; gap: 0.375rem; flex-wrap: wrap; }
+
+.btn-success { background: #059669; color: white; }
+.btn-success:hover:not(:disabled) { background: #047857; }
+.btn-danger  { background: #dc2626; color: white; }
+.btn-danger:hover:not(:disabled)  { background: #b91c1c; }
+.btn-info    { background: #2563eb; color: white; }
+.btn-info:hover:not(:disabled)    { background: #1d4ed8; }
+
+.muted { color: var(--color-text-muted); }
+.small { font-size: 0.8125rem; }
+
+.navbar-admin-link {
+  background: #fef3c7;
+  color: #92400e !important;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+.navbar-admin-link:hover {
+  background: #fde68a;
+  text-decoration: none;
+}
